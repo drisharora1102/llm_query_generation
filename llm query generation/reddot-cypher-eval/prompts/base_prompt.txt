@@ -1,0 +1,28 @@
+Follow the schema and policy exactly.
+
+[SCHEMA CONTEXT]
+{{SCHEMA_CONTEXT}}
+
+[CYPHER POLICY]
+{{CYPHER_POLICY}}
+
+[TASK]
+User request:
+{{TASK_PROMPT}}
+
+Runtime context JSON:
+{{TASK_CONTEXT_JSON}}
+
+[OUTPUT REQUIREMENTS]
+- Output STRICT JSON only.
+- Do not include markdown fences.
+- JSON must contain exactly:
+  - "cypher": string
+  - "params": object
+- Cypher must be read-only and executable.
+- Use `LIMIT $k` when `k` is present in context.
+- Use schema-accurate properties (for example `candidate_id`, `job_id`) even if prompt wording varies.
+- Keep parameter names aligned with context keys when possible (for example `candidateId`, `jobId`, `k`).
+
+[RESPONSE FORMAT]
+{"cypher":"MATCH ... RETURN ... LIMIT $k","params":{"candidateId":"C00012","k":10}}

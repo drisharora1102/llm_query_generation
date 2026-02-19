@@ -1,0 +1,34 @@
+The previous generated Cypher query that failed.
+
+Fix the query using only the provided schema and policy.
+
+[SCHEMA CONTEXT]
+{{SCHEMA_CONTEXT}}
+
+[CYPHER POLICY]
+{{CYPHER_POLICY}}
+
+[ORIGINAL TASK]
+{{TASK_PROMPT}}
+
+Runtime context JSON:
+{{TASK_CONTEXT_JSON}}
+
+[PREVIOUS QUERY]
+{{PREVIOUS_QUERY}}
+
+[NEO4J ERROR]
+{{ERROR_MESSAGE}}
+
+[OUTPUT REQUIREMENTS]
+- Output STRICT JSON only.
+- Do not include markdown fences.
+- JSON must contain exactly:
+  - "cypher": string
+  - "params": object
+- Keep the query read-only.
+- Correct schema/property/label issues based on the error.
+- Use schema-accurate properties (for example `candidate_id`, `job_id`) and valid relationship names.
+
+[RESPONSE FORMAT]
+{"cypher":"MATCH ... RETURN ... LIMIT $k","params":{"candidateId":"C00012","k":10}}
